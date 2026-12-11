@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Record Management System</title>
+    <link rel="stylesheet" href="/template/styles.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div>
+            <h1>Patient Record Management</h1>
+            <p>Hospital Administration Dashboard</p>
+        </div>
+        <span class="status" id="apiStatus">Checking API...</span>
+    </header>
+
+    <main class="container">
+
+        <!-- Dashboard summary -->
+        <section class="summary">
+            <div class="summary-card">
+                <h3>Total Patients</h3>
+                <p id="totalPatients">0</p>
+            </div>
+            <div class="summary-card">
+                <h3>Urgent Admissions</h3>
+                <p id="urgentPatients">0</p>
+            </div>
+            <div class="summary-card">
+                <h3>Normal Test Results</h3>
+                <p id="normalResults">0</p>
+            </div>
+        </section>
+
+        <!-- Add patient form -->
+        <section class="panel">
+            <h2 id="formTitle">Add New Patient</h2>
+
+            <form id="patientForm">
+                <input type="hidden" id="patientId">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Patient Name *</label>
+                        <input id="name" type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input id="age" type="number" min="0" max="130" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender">
+                            <option value="">Select Gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="blood_type">Blood Type</label>
+                        <select id="blood_type">
+                            <option value="">Select Blood Type</option>
+                            <option>A+</option><option>A-</option>
+                            <option>B+</option><option>B-</option>
+                            <option>AB+</option><option>AB-</option>
+                            <option>O+</option><option>O-</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="medical_condition">Medical Condition</label>
+                        <input id="medical_condition" type="text">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doctor">Doctor</label>
+                        <input id="doctor" type="text">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hospital">Hospital</label>
+                        <input id="hospital" type="text">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="insurance_provider">Insurance Provider</label>
+                        <input id="insurance_provider" type="text">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date_of_admission">Date of Admission</label>
+                        <input id="date_of_admission" type="date">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="discharge_date">Discharge Date</label>
+                        <input id="discharge_date" type="date">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="billing_amount">Billing Amount</label>
+                        <input id="billing_amount" type="number" min="0" step="0.01">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="room_number">Room Number</label>
+                        <input id="room_number" type="number" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="admission_type">Admission Type</label>
+                        <select id="admission_type">
+                            <option value="">Select Type</option>
+                            <option>Emergency</option>
+                            <option>Urgent</option>
+                            <option>Elective</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="medication">Medication</label>
+                        <input id="medication" type="text">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="test_results">Test Results</label>
+                        <input id="test_results" type="text">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitButton">Add Patient</button>
+                    <button type="button" id="cancelEdit" class="secondary" hidden>
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Patient records -->
+        <section class="panel">
+            <div class="records-heading">
+                <h2>Patient Records</h2>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search by name, doctor or hospital..."
+                >
+            </div>
+
+            <div id="message" role="status"></div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Blood Type</th>
+                            <th>Medical Condition</th>
+                            <th>Admission Date</th>
+                            <th>Doctor</th>
+                            <th>Hospital</th>
+                            <th>Insurance</th>
+                            <th>Billing Amount</th>
+                            <th>Room</th>
+                            <th>Admission Type</th>
+                            <th>Discharge Date</th>
+                            <th>Medication</th>
+                            <th>Test Results</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patientTableBody">
+                        <tr>
+                            <td colspan="17">Loading patient records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Patient Record Management System</p>
+    </footer>
+
+    <script src="/template/app.js"></script>
+</body>
+</html>
